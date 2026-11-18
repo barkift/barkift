@@ -1,3 +1,5 @@
+@import url("shared/animation.css");
+
 .lava-bar {
   position: relative;
   height: 180px;
@@ -65,7 +67,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgba(8, 3, 10, .25);
+  background: rgba(8, 3, 10, .25)
 }
 
 .lava-content {
@@ -76,12 +78,23 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 20px;
+  padding: 20px
 }
 
 .lava-content h1 {
   font-size: clamp(1.5rem, 4vw, 3rem);
   font-weight: 800;
   margin: 0;
-  letter-spacing: -1px;
+  letter-spacing: -1px
+}
+
+.logo {
+  color: white;
+  font-size: 24px;
+  text-decoration: none
+}
+
+#blinking-right-arrow {
+  animation: simple-black-visibility-blinking-anim 1200ms steps(8, start) infinite alternate;
+  font-weight: bold
 }
