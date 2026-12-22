@@ -96,5 +96,15 @@
 
 #blinking-right-arrow {
   animation: simple-black-visibility-blinking-anim 1200ms steps(8, start) infinite alternate;
-  font-weight: bold
 }
+
+.main-tag {
+  padding-top: 3rem !important;
+  padding-bottom: 3rem !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* .list-unstyled nav-links {
+  list-style-type: none !important
+} */
