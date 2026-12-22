@@ -2,12 +2,8 @@ class navbar extends HTMLElement {
     connectedCallback() {
         this.innerHTML = `
             <nav class="navbar">
-                <a href="index.html" class="logo>
-                    Barkif Trakjian
-                </a>
-
-                <ul class="list-inline nav-links flex-wrap mt-4">
-                    <li><a class="btn" href="../index.html">/</a></li>
+                <ul class="list-unstyled nav-links flex-wrap mt-4">
+                    <li><a class="btn" href="../index.html">..</a></li>
                     <li><a class="btn" href="./about.html">About</a></li>
                     <li><a class="btn" href="./hobbies.html">Hobbies</a></li>
                     <li><a class="btn" href="./current.html">Current</a></li>

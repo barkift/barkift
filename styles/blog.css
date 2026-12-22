@@ -1,0 +1,9 @@
+.blog-card img {
+    width: 10%;
+    height: 10%;
+    aspect-ratio: 16 / 9;
+}
+
+small {
+    margin-bottom: 10px;
+}
