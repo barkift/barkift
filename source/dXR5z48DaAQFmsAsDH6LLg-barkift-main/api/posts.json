@@ -1,0 +1,23 @@
+[
+    {
+        "title": "Hello",
+        "desc": "Intro",
+        "date": "2026-12-22",
+        "lastupdate": "2026-12-22 1507 AEST",
+        "image": "../../../media/restart-required-kit.png"
+    },
+    {
+        "title": "Another test",
+        "desc": "testtt",
+        "date": "2026-12-22",
+        "lastupdate": "2026-12-22 1543 AEST",
+        "image": "''"
+    },
+    {
+        "title": "testy test",
+        "desc": "Intro",
+        "date": "2026-12-22",
+        "lastupdate": "2026-12-22 1637 AEST",
+        "image": "../../../media/restart-required-kit.png"
+    }
+]

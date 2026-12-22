@@ -2,7 +2,12 @@ const blogList = document.getElementById("blog-list");
 
 async function loadPosts() {
     try {
-        const response = await fetch("/api/posts");
+        const islocalhost =
+            window.location.hostname === "localhost" ||
+            window.location.hostname === "127.0.0.1";
+
+        const response = await fetch(islocalhost ? "/api/posts" : "/api/posts.json");
+
 
         if (!response.ok) {
             throw new Error("not able to load ;(");
