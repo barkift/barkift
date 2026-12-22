@@ -6,7 +6,7 @@ async function loadPosts() {
             window.location.hostname === "localhost" ||
             window.location.hostname === "127.0.0.1";
 
-        const response = await fetch(islocalhost ? "/api/posts" : "/api/posts.json");
+        const response = await fetch(islocalhost ? "/api/posts" : "./api/posts.json");
 
 
         if (!response.ok) {
