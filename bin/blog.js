@@ -4,11 +4,11 @@ async function loadPosts() {
     if (!blogList) return;
     
     try {
-        const islocalhost =
+        /*const islocalhost =
             window.location.hostname === "localhost" ||
-            window.location.hostname === "127.0.0.1";
+            window.location.hostname === "127.0.0.1";*/
 
-        const response = await fetch(islocalhost ? "/api/posts" : "./api/posts.json");
+        const response = await fetch(/* islocalhost ? "/api/posts" : */"./api/posts.json");
 
         if (!response.ok) {
             throw new Error("not able to load ;(");
@@ -72,4 +72,4 @@ async function loadPosts() {
 
 loadPosts();
 
-islocalhost ? setInterval(loadPosts, 100000) : null;
+// islocalhost ? setInterval(loadPosts, 100000) : null;
