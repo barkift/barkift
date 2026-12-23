@@ -38,6 +38,8 @@
 const postContent = document.getElementById('post-content');
 
 async function loadPost() {
+    if (!postContent) return;
+    
     try {
         const params = new URLSearchParams(window.location.search);
         const slug = params.get('slug');
@@ -47,7 +49,7 @@ async function loadPost() {
         }
 
         const response = await fetch(
-            `/pages/posts/${encodeURIComponent(slug)}.md`
+            `./pages/posts/${encodeURIComponent(slug)}.md`
         );
 
         if (!response.ok) {
@@ -71,7 +73,7 @@ async function loadPost() {
                 if (separator === -1) return;
 
                 const key = line.slice(0, separator).trim();
-                const value = line.slice(separator + 1).trim();
+                let value = line.slice(separator + 1).trim();
 
                 metadata[key] = value;
             });
@@ -93,10 +95,10 @@ async function loadPost() {
         document.title = metadata.title || slug;
 
     } catch (error) {
-        console.error('Article loading failed:', error);
+        console.error('the bug has broken:', error);
 
         if (postContent) {
-            postContent.textContent = 'Article not found.';
+            postContent.textContent = 'woops you are imagining ...';
         }
     }
 }
