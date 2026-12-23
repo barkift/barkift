@@ -1,3 +1,4 @@
+name: github actions deployment custom
 on:
   push:
     branches:
