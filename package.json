@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "build:blog": "node blog-posts.js"
+  },
   "dependencies": {
     "bootstrap": "^5.3.9",
     "gray-matter": "^4.0.3",

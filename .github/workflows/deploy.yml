@@ -1,0 +1,72 @@
+on:
+  push:
+    branches:
+      - website-deploy
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Get repository files
+      - name: get repo filess
+        uses: actions/checkout@v4
+
+      # Install Node.js
+      - name: node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      # Install dependencies
+      - name: dependencies
+        run: npm ci
+
+      # Generate blog JSON from Markdown files
+      - name: the blog posts
+        run: npm run build:blog
+
+      # Prepare deployment directory
+      - name: prepare website
+        run: |
+          mkdir -p _site
+
+          rsync -a \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='node_modules/' \
+            --exclude='_site/' \
+            --exclude='package.json' \
+            --exclude='package-lock.json' \
+            --exclude='server.js' \
+            --exclude='blog-posts.js' \
+            ./ _site/
+
+          touch _site/.nojekyll
+
+      # Configure GitHub Pages
+      - name: setup pages
+        uses: actions/configure-pages@v5
+
+      # Upload static website
+      - name: upload page artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+      # Deploy website
+      - name: github pages deployment 
+        id: deployment
+        uses: actions/deploy-pages@v4
