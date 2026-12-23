@@ -1,3 +1,26 @@
+const matter = require('gray-matter');
+const { marked } = require('marked');
+
+const ROOT = __dirname;
+const POSTS_DIR = path.join(ROOT, 'pages', 'posts');
+
+const mimeTypes = {
+    '.html': 'text/html',
+    '.css': 'text/css',
+    '.js': 'application/javascript',
+    '.json': 'application/json',
+    '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.gif': 'image/gif',
+    '.svg': 'image/svg+xml',
+    '.ico': 'image/x-icon',
+    '.woff': 'font/woff',
+    '.woff2': 'font/woff2',
+    '.txt': 'text/plain',
+    '.md': 'text/markdown'
+};
+
 const blogList = document.getElementById("blog-list");
 
 async function loadPosts() {
@@ -68,6 +91,43 @@ async function loadPosts() {
             blogList.textContent = "didn't load posts noob";
         }
     }
+}
+
+function sendJSON(res, status, data) {
+    res.writeHead(status, {
+        'Content-Type': 'application/json; charset=utf-8'
+    });
+
+    res.end(JSON.stringify(data));
+}
+
+// Discover blog posts
+function getPosts() {
+    if (!fs.existsSync(POSTS_DIR)) {
+        return [];
+    }
+
+    return fs.readdirSync(POSTS_DIR)
+        .filter(file => file.endsWith('.md'))
+        .map(file => {
+            const slug = path.basename(file, '.md');
+            const filePath = path.join(POSTS_DIR, file);
+
+            const content = fs.readFileSync(filePath, 'utf8');
+            const parsed = matter(content);
+
+            return {
+                slug,
+                title: parsed.data.title || slug,
+                description: parsed.data.description || '',
+                date: parsed.data.date || '',
+                lastupdate: parsed.data.date || '',
+                image: parsed.data.image || ''
+            };
+        })
+        .sort((a, b) =>
+            new Date().toISOString().replaceAll('-', ' ').replace('T', 'T ')
+        );
 }
 
 loadPosts();

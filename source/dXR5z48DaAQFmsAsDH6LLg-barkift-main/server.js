@@ -1,84 +1,16 @@
-/* const http = require('http');
-const fs = require('fs');
-const path = require('path');
-
-const ROOT = __dirname;
-const PORT = 3000;
-
-const mimeTypes = {
-    '.html': 'text/html',
-    '.css': 'text/css',
-    '.js': 'application/javascript',
-    '.json': 'application/json',
-    '.png': 'image/png',
-    '.jpg': 'image/jpeg',
-    '.jpeg': 'image/jpeg',
-    '.gif': 'image/gif',
-    '.svg': 'image/svg+xml',
-    '.ico': 'image/x-icon',
-    '.woff': 'font/woff',
-    '.woff2': 'font/woff2',
-    '.txt': 'text/plain'
-};
-
-const server = http.createServer((req, res) => {
-
-    const urlPath = decodeURIComponent(
-        new URL(req.url, 'http://localhost').pathname
-    );
-
-    const requestedPath = urlPath === '/'
-        ? '/index.html'
-        : urlPath;
-
-    const filePath = path.resolve(ROOT, '.' + requestedPath);
-
-    if (
-        filePath !== ROOT &&
-        !filePath.startsWith(ROOT + path.sep)
-    ) {
-        res.writeHead(403);
-        return res.end('forbidden');
-    }
-
-    fs.stat(filePath, (err, stats) => {
-
-        if (err || !stats.isFile()) {
-            res.writeHead(404);
-            return res.end('404 file not found');
-        }
-
-        const contentType =
-            mimeTypes[path.extname(filePath).toLowerCase()]
-            || 'application/octet-stream';
-
-        res.writeHead(200, {
-            'Content-Type': contentType
-        });
-
-        fs.createReadStream(filePath).pipe(res);
-
-    });
-
-});
-
-server.listen(PORT, () => {
-    console.log(`web server running at http://localhost:${PORT}`);
-}); */
-
-
+require('./blog-posts');
 
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const matter = require('gray-matter');
-const { marked } = require('marked');
+// const matter = require('gray-matter');
+// const { marked } = require('marked');
 
 const ROOT = __dirname;
 const PORT = 3000;
 const POSTS_DIR = path.join(ROOT, 'pages', 'posts');
 
-const mimeTypes = {
+/* const mimeTypes = {
     '.html': 'text/html',
     '.css': 'text/css',
     '.js': 'application/javascript',
@@ -93,19 +25,17 @@ const mimeTypes = {
     '.woff2': 'font/woff2',
     '.txt': 'text/plain',
     '.md': 'text/markdown'
-};
+};*/
 
-// Send JSON response
-function sendJSON(res, status, data) {
+/*function sendJSON(res, status, data) {
     res.writeHead(status, {
         'Content-Type': 'application/json; charset=utf-8'
     });
 
     res.end(JSON.stringify(data));
-}
+}*/
 
-// Discover blog posts
-function getPosts() {
+/*function getPosts() {
     if (!fs.existsSync(POSTS_DIR)) {
         return [];
     }
@@ -131,9 +61,9 @@ function getPosts() {
         .sort((a, b) =>
             new Date().toISOString().replaceAll('-', ' ').replace('T', 'T ')
         );
-}
+}*/
 
-// Handle incoming requests
+
 const server = http.createServer((req, res) => {
     const urlPath = decodeURIComponent(
         new URL(req.url, 'http://localhost').pathname
@@ -143,12 +73,10 @@ const server = http.createServer((req, res) => {
 
     const url = new URL(req.url, `http://localhost:${PORT}`);
 
-    // API: Get all blog posts
     if (req.method === 'GET' && urlPath === '/api/posts') {
         return sendJSON(res, 200, getPosts());
     }
 
-    // API: Get individual blog post
     if (
         req.method === 'GET' &&
         urlPath.startsWith('/api/posts/')
@@ -186,14 +114,12 @@ const server = http.createServer((req, res) => {
         }
     }
 
-    // Static file serving
     const requestedPath = urlPath === '/'
         ? '/index.html'
         : urlPath;
 
     const filePath = path.resolve(ROOT, '.' + requestedPath);
 
-    // Prevent directory traversal
     if (
         filePath !== ROOT &&
         !filePath.startsWith(ROOT + path.sep)
