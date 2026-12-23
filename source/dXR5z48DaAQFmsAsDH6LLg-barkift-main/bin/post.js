@@ -1,40 +1,3 @@
-// const postContent = document.getElementById('post-content');
-
-// async function loadPost() {
-//     try {
-//         const params = new URLSearchParams(window.location.search);
-//         const slug = params.get('slug');
-
-//         if (!slug || !/^[a-zA-Z0-9_-]+$/.test(slug)) {
-//             throw new Error('Invalid post slug');
-//         }
-
-//         const response = await fetch(
-//             `/pages/posts/${encodeURIComponent(slug)}.md`
-//         );
-
-//         if (!response.ok) {
-//             throw new Error('Post not found');
-//         }
-
-//         const markdown = await response.text();
-//         const content = markdown.replace(/^---\s*[\s\S]*?---\s*/, '');
-
-//         // Convert Markdown into HTML
-//         const html = marked.parse(markdown);
-
-//         // Render the HTML
-//         postContent.innerHTML = html;
-
-//     } catch (error) {
-//         console.error('Article loading failed:', error);
-//         postContent.textContent = 'Article not found.';
-//     }
-// }
-
-// loadPost();
-
-
 const postContent = document.getElementById('post-content');
 
 async function loadPost() {
@@ -58,7 +21,6 @@ async function loadPost() {
 
         const markdown = await response.text();
 
-        // Extract YAML frontmatter
         const match = markdown.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*(?:\r?\n|$)/);
 
         let metadata = {};
@@ -79,7 +41,6 @@ async function loadPost() {
             });
         }
 
-        // Display metadata
         document.getElementById('post-title').textContent =
             metadata.title || slug;
 
@@ -89,7 +50,6 @@ async function loadPost() {
         document.getElementById('post-updated').textContent =
             metadata.lastupdate || metadata.date || 'Unknown';
 
-        // Render Markdown without frontmatter
         postContent.innerHTML = marked.parse(content);
 
         document.title = metadata.title || slug;
