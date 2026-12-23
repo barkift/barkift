@@ -1,5 +1,6 @@
 [
     {
+        "slug": "2026-12-22 1507 AEST",
         "title": "Hello",
         "desc": "Intro",
         "date": "2026-12-22",
@@ -7,6 +8,7 @@
         "image": "../../../media/restart-required-kit.png"
     },
     {
+        "slug": "2026-12-22 1543 AEST",
         "title": "Another test",
         "desc": "testtt",
         "date": "2026-12-22",
@@ -14,6 +16,7 @@
         "image": "''"
     },
     {
+        "slug": "2026-12-22 1637 AEST",
         "title": "testy test",
         "desc": "Intro",
         "date": "2026-12-22",

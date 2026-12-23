@@ -1,13 +1,14 @@
 const blogList = document.getElementById("blog-list");
 
 async function loadPosts() {
+    if (!blogList) return;
+    
     try {
         const islocalhost =
             window.location.hostname === "localhost" ||
             window.location.hostname === "127.0.0.1";
 
-        const response = await fetch(islocalhost ? "/api/posts" : "/api/posts.json");
-
+        const response = await fetch(islocalhost ? "/api/posts" : "./api/posts.json");
 
         if (!response.ok) {
             throw new Error("not able to load ;(");
@@ -17,10 +18,14 @@ async function loadPosts() {
 
         blogList.replaceChildren();
 
-        if (posts.length === 0) {
+        if (!Array.isArray(posts) || posts.length === 0) {
             blogList.textContent = "no blog posts, yet";
             return;
         }
+
+        posts.sort((a, b) =>
+            new Date(b.date) - new Date(a.date)
+        )
 
         posts.forEach(post => {
             const card = document.createElement("article");
@@ -67,4 +72,4 @@ async function loadPosts() {
 
 loadPosts();
 
-setInterval(loadPosts, 100000);
+islocalhost ? setInterval(loadPosts, 100000) : null;
